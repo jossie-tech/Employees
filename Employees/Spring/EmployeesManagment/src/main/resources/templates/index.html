@@ -1,0 +1,15 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+    <head th:replace="layout/template :: head">
+        <title>HomePage</title>
+    </head>
+    <body>
+        <header th:replace="layout/template :: header"/>
+        <section th:replace="layout/addButtons :: addButtons"/>
+        <section th:replace="layout/employeesList :: employeesList"/>
+        <section th:replace="layout/addEmployee :: addEmployee"/>
+        <footer th:replace="layout/template :: footer"/>
+
+    </body>
+</html>

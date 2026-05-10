@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+    <head>
+        <title>TODO supply a title</title>
+        <meta charset="UTF-8"/>
+    </head>
+    <body>
+        <section th:fragment="employeesList" id="employees">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <h4>[[#{employee.title_list}]]</h4>
+                            </div>
+                            <div th:if="${employees != null and !employees.empty}">
+                                <table class="table table-stryped">
+                                    <thead class="thead-dark">
+                                        <tr>
+                                            <th>#</th>
+                                            <th th:text="#{index.name}">Name</th>
+                                            <th th:text="#{index.last_name}">Last name</th>
+                                            <th th:text="#{index.email}">Email</th>
+                                            <th th:text="#{index.phone_number}">Phone number</th>
+                                            <th th:text="#{index.direction}">Direction</th>
+                                            <th th:text="#{index.charge}">Charge</th>
+                                            <th th:text="#{index.project}">Project</th>
+                                            <th></th>
+                                            <th></th>
+
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr th:each="employee, count : ${employees}">
+                                            <td>[[${count.count}]]</td>
+                                            <td>[[${employee.name}]]</td>
+                                            <td>[[${employee.last_name}]]</td>
+                                            <td>[[${employee.email}]]</td>
+                                            <td>[[${employee.phone_number}]]</td>
+                                            <td>[[${employee.direction}]]</td>
+                                            <td>[[${employee.charge}]]</td>
+                                            <td>[[${employee.project}]]</td>
+                                            <td>
+                                                <a sec:authorize="hasRole('ROLE_ADMIN')" th:href="@{/edit/} + ${employee.id_employee}"
+                                                   class="btn btn-secondary">
+                                                    <i class="fas fa-angle-double-right"></i>[[#{index.edit}]]
+                                                </a>
+                                            </td>
+                                            <td>
+                                                <a sec:authorize="hasRole('ROLE_ADMIN')" th:href="@{/delete(id_employee=${employee.id_employee})}"
+                                                   class="btn btn-dark">
+                                                    <i class="fas fa-angle-double-right"></i>[[#{index.delete}]]
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="text-center p-2" th:if="${employees == null or employees.empty}">
+                                <span th:text="#{employee.list}">The Employees list is empty</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </body>
+</html>

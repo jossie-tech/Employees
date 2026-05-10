@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+    <head>
+        <title>Add Employee</title>
+        <meta charset="UTF-8"/>
+    </head>
+    <body>
+        <section th:fragment="addEmployee">
+            <div id="addEmployee" class="modal fade">
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-header bg-info text-white">
+                            <h5 class="modal-title" th:text="#{index.create}">Create New Employee</h5>
+                            <button class="close" data-dismiss="modal">
+                                <span>&times;</span>                               
+                            </button>   
+                        </div>
+                        <form th:action="@{/save}" th:object="${employee}"
+                              method="POST" class="was-validated">
+                            <div class="modal-body">
+                                <div class="form-group">
+                                    <label for="name" th.text="#{index.name}">Name</label>
+                                    <input type="text" class="form-control" name="name" required="true">
+                                </div>
+                                <div class="form-group">
+                                    <label for="last_name" th.text="#{index.last_name}">Last Name</label>
+                                    <input type="text" class="form-control" name="last_name" required="true">
+                                </div>
+                                <div class="form-group">
+                                    <label for="email" th.text="#{index.email}">Email</label>
+                                    <input type="email" class="form-control" name="email" required="true">
+                                </div>
+                                <div class="form-group">
+                                    <label for="phone_number" th.text="#{index.phone_number}">Phone Number</label>
+                                    <input type="tel" class="form-control" name="phone_number" required="true">
+                                </div>
+                                <div class="form-group">
+                                    <label for="direction" th.text="#{index.direction}">Direction</label>
+                                    <input type="text" class="form-control" name="direction" required="true">
+                                </div>
+                                <div class="form-group">
+                                    <label for="charge" th.text="#{index.charge}">Charge</label>
+                                    <input type="text" class="form-control" name="charge" required="true">
+                                </div>
+                                <div class="form-group">
+                                    <label for="project" th.text="#{index.project}">Project</label>
+                                    <input type="text" class="form-control" name="project" required="true">
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button class="btn btn-primary" type="submit" th:text="#{modify.save}">Save</button>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </body>
+</html>
